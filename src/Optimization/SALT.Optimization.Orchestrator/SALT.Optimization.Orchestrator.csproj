@@ -1,0 +1,16 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\SALT.Optimization.Compiler\SALT.Optimization.Compiler.csproj" />
+    <ProjectReference Include="..\SALT.Optimization.Quantum\SALT.Optimization.Quantum.csproj" />
+    <ProjectReference Include="..\..\Tax\SALT.TaxEngine\SALT.TaxEngine.csproj" />
+    <ProjectReference Include="..\..\Core\SALT.Domain\SALT.Domain.csproj" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+</Project>

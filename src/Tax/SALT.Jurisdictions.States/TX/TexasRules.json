@@ -1,0 +1,169 @@
+{
+  "$schema": "../state-rule-schema.json",
+  "state": "TX",
+  "effectiveDate": "2024-01-01",
+  "version": "2024.1.0",
+  "corporateIncomeTax": {
+    "rate": 0.00,
+    "description": "Texas has no corporate income tax (uses franchise tax instead)",
+    "franchiseTax": {
+      "enabled": true,
+      "rates": {
+        "retail": 0.00375,
+        "other": 0.0075
+      },
+      "description": "Texas margin tax: 0.375% for retail/wholesale, 0.75% for other businesses"
+    },
+    "minimumTax": 0.00,
+    "noTaxDue": {
+      "threshold": 1230000.00,
+      "description": "No franchise tax due if annualized total revenue is $1,230,000 or less (2024)"
+    }
+  },
+  "apportionmentFormula": {
+    "type": "SingleSales",
+    "salesWeight": 1.0,
+    "propertyWeight": 0.0,
+    "payrollWeight": 0.0,
+    "description": "Texas uses 100% receipts apportionment for franchise tax",
+    "effectiveDate": "2008-01-01"
+  },
+  "nexusThresholds": {
+    "economicNexus": {
+      "enabled": true,
+      "revenueThreshold": 500000.00,
+      "transactionThreshold": null,
+      "description": "Nexus if Texas receipts exceed $500,000",
+      "effectiveDate": "2012-01-01",
+      "legalBasis": "Texas Tax Code Section 171.0001"
+    },
+    "physicalPresence": {
+      "enabled": true,
+      "triggers": [
+        "Maintains office or place of business",
+        "Owns or uses real or tangible personal property",
+        "Has employees or agents",
+        "Solicits business through employees"
+      ],
+      "description": "Physical presence creates nexus"
+    }
+  },
+  "salesSourcing": {
+    "method": "MarketBased",
+    "description": "Receipts sourced based on where the customer receives the benefit",
+    "effectiveDate": "2008-01-01",
+    "rules": {
+      "tangiblePersonalProperty": "Destination (where property is delivered or first used)",
+      "services": "Where service is performed or where benefit is received",
+      "intangibles": "Where the intangible is used by the customer",
+      "rentalOfProperty": "Location where property is used"
+    }
+  },
+  "throwbackRule": {
+    "enabled": false,
+    "description": "Texas does not have a throwback rule"
+  },
+  "throwoutRule": {
+    "enabled": false,
+    "description": "Texas does not have a throwout rule"
+  },
+  "taxBaseAdjustments": {
+    "marginCalculation": {
+      "description": "Texas franchise tax is based on taxable margin, not net income",
+      "options": [
+        {
+          "method": "TotalRevenueLessCOGS",
+          "description": "Total revenue minus cost of goods sold"
+        },
+        {
+          "method": "TotalRevenueLessCompensation",
+          "description": "Total revenue minus compensation (capped at 30% of total revenue)"
+        },
+        {
+          "method": "TotalRevenueTimes70Percent",
+          "description": "Total revenue multiplied by 70%"
+        }
+      ],
+      "taxpayerChoice": true,
+      "note": "Taxpayer may choose the method that produces the lowest tax"
+    },
+    "addbacks": [
+      {
+        "name": "Related Party Expenses",
+        "code": "TX_RELATED_PARTY",
+        "description": "Certain related party costs may be added back",
+        "limitedScope": true
+      }
+    ],
+    "deductions": [
+      {
+        "name": "COGS Deduction",
+        "code": "TX_COGS",
+        "description": "Cost of goods sold is a permitted deduction method",
+        "detailedRules": true
+      },
+      {
+        "name": "Compensation Deduction",
+        "code": "TX_COMPENSATION",
+        "description": "Wages and benefits (capped at 30% of total revenue)",
+        "cap": 0.30
+      }
+    ]
+  },
+  "credits": [
+    {
+      "name": "Research and Development Credit",
+      "code": "TX_RD_CREDIT",
+      "rate": 0.05,
+      "description": "5% credit for qualified research expenses",
+      "carryforward": {
+        "years": 20,
+        "carryback": 0
+      }
+    },
+    {
+      "name": "Enterprise Zone Credit",
+      "code": "TX_ENTERPRISE_ZONE",
+      "description": "Credit for capital investment in enterprise zones",
+      "variableAmount": true
+    }
+  ],
+  "filingRequirements": {
+    "frequency": "Annual",
+    "dueDate": "May 15th (for calendar year filers)",
+    "extension": {
+      "automatic": false,
+      "requestRequired": true,
+      "months": 6
+    },
+    "combinedReporting": {
+      "required": false,
+      "optional": false,
+      "description": "Texas does not use combined reporting; each entity files separately"
+    }
+  },
+  "specialRules": [
+    {
+      "name": "Tiered Rate Structure",
+      "description": "Different rates for retail/wholesale (0.375%) vs. other businesses (0.75%)",
+      "category": "TaxRate"
+    },
+    {
+      "name": "Margin Tax Computation",
+      "description": "Tax base is 'taxable margin' not 'net income' - unique to Texas",
+      "category": "TaxBase"
+    },
+    {
+      "name": "E-Z Computation for Small Business",
+      "description": "Simplified calculation available for businesses with total revenue less than $20 million",
+      "category": "Filing",
+      "threshold": 20000000.00
+    },
+    {
+      "name": "Compensation Cap",
+      "description": "Compensation deduction cannot exceed 30% of total revenue",
+      "category": "TaxBase",
+      "cap": 0.30
+    }
+  ]
+}

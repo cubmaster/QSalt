@@ -1,0 +1,72 @@
+{
+  // .NET and C# settings
+  "dotnet.defaultSolution": "SALT.sln",
+  "omnisharp.enableRoslynAnalyzers": true,
+  "omnisharp.enableEditorConfigSupport": true,
+  "omnisharp.enableImportCompletion": true,
+  "omnisharp.organizeImportsOnFormat": true,
+
+  // File associations
+  "files.associations": {
+    "*.json": "jsonc"
+  },
+
+  // Editor settings
+  "editor.formatOnSave": true,
+  "editor.codeActionsOnSave": {
+    "source.organizeImports": "explicit"
+  },
+
+  // Exclude build artifacts from explorer
+  "files.exclude": {
+    "**/bin": true,
+    "**/obj": true,
+    "**/.vs": true
+  },
+
+  // Search exclude
+  "search.exclude": {
+    "**/node_modules": true,
+    "**/bower_components": true,
+    "**/bin": true,
+    "**/obj": true,
+    "**/.vs": true,
+    "**/TestResults": true
+  },
+
+  // File watcher exclusions
+  "files.watcherExclude": {
+    "**/bin/**": true,
+    "**/obj/**": true,
+    "**/.vs/**": true,
+    "**/node_modules/**": true
+  },
+
+  // Terminal settings
+  "terminal.integrated.cwd": "${workspaceFolder}",
+
+  // Testing
+  "dotnet-test-explorer.testProjectPath": "**/*Tests.csproj",
+
+  // JSON schema mappings for state rules
+  "json.schemas": [
+    {
+      "fileMatch": [
+        "**/SALT.Jurisdictions.States/**/*Rules.json"
+      ],
+      "url": "./src/Tax/SALT.Jurisdictions.States/state-rule-schema.json"
+    }
+  ],
+
+  // Quick suggestions
+  "editor.quickSuggestions": {
+    "other": true,
+    "comments": false,
+    "strings": true
+  },
+
+  // Aspire-specific
+  "files.associations": {
+    "*.AppHost.csproj": "xml"
+  }
+}

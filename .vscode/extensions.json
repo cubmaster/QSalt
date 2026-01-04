@@ -1,0 +1,42 @@
+{
+  "recommendations": [
+    // .NET Development
+    "ms-dotnettools.csharp",
+    "ms-dotnettools.csdevkit",
+    "ms-dotnettools.vscode-dotnet-runtime",
+
+    // .NET Aspire
+    "ms-dotnettools.aspire",
+
+    // Angular Development (for future Phase 4)
+    "angular.ng-template",
+
+    // Testing
+    "formulahendry.dotnet-test-explorer",
+
+    // Database
+    "ms-mssql.mssql",
+
+    // Docker (for Aspire containers)
+    "ms-azuretools.vscode-docker",
+
+    // JSON and YAML
+    "redhat.vscode-yaml",
+
+    // Git
+    "eamodio.gitlens",
+
+    // REST Client (for API testing)
+    "humao.rest-client",
+
+    // EditorConfig
+    "editorconfig.editorconfig",
+
+    // Markdown
+    "yzhang.markdown-all-in-one",
+
+    // Azure Tools (for deployment)
+    "ms-azuretools.vscode-azureresourcegroups",
+    "ms-azuretools.vscode-bicep"
+  ]
+}

@@ -1,0 +1,121 @@
+{
+  "$schema": "../state-rule-schema.json",
+  "state": "CA",
+  "effectiveDate": "2024-01-01",
+  "version": "2024.1.0",
+  "corporateIncomeTax": {
+    "rate": 0.0884,
+    "minimumTax": 800.00,
+    "description": "California corporate tax rate is 8.84% with $800 minimum franchise tax"
+  },
+  "apportionmentFormula": {
+    "type": "SingleSales",
+    "salesWeight": 1.0,
+    "propertyWeight": 0.0,
+    "payrollWeight": 0.0,
+    "description": "California uses 100% sales factor apportionment",
+    "effectiveDate": "2013-01-01"
+  },
+  "nexusThresholds": {
+    "economicNexus": {
+      "enabled": true,
+      "revenueThreshold": 610395.00,
+      "transactionThreshold": null,
+      "description": "Economic nexus established if California sales exceed $610,395 (2024 threshold, adjusted annually)",
+      "effectiveDate": "2011-01-01",
+      "legalBasis": "California Revenue and Taxation Code Section 23101"
+    },
+    "physicalPresence": {
+      "enabled": true,
+      "triggers": [
+        "Real or tangible personal property",
+        "Employees or agents",
+        "Warehouse or storage facility",
+        "Sales representatives"
+      ],
+      "description": "Physical presence creates nexus"
+    }
+  },
+  "salesSourcing": {
+    "method": "MarketBased",
+    "description": "Sales of services and intangibles sourced to California based on market (where benefit is received)",
+    "effectiveDate": "2013-01-01",
+    "rules": {
+      "tangiblePersonalProperty": "Destination (shipped to California)",
+      "services": "Market-based (where customer receives benefit)",
+      "intangibles": "Market-based (where customer uses intangible)"
+    }
+  },
+  "throwbackRule": {
+    "enabled": false,
+    "description": "California does not have a throwback rule"
+  },
+  "throwoutRule": {
+    "enabled": false,
+    "description": "California does not have a throwout rule"
+  },
+  "taxBaseAdjustments": {
+    "addbacks": [
+      {
+        "name": "Interest and Dividends IRC 78",
+        "code": "IRC78_ADDBACK",
+        "description": "Add back deductions for dividends received under IRC Section 78"
+      },
+      {
+        "name": "Foreign Dividend Gross-Up",
+        "code": "FOREIGN_DIVIDEND_ADDBACK",
+        "description": "Add back foreign dividend gross-up amounts"
+      }
+    ],
+    "deductions": [
+      {
+        "name": "Water's Edge Election Deductions",
+        "code": "WATERS_EDGE",
+        "description": "Deductions available under water's edge election"
+      }
+    ]
+  },
+  "credits": [
+    {
+      "name": "California Research Credit",
+      "code": "CA_RD_CREDIT",
+      "rate": 0.15,
+      "description": "15% credit for qualified research expenses",
+      "carryforward": {
+        "years": "Unlimited",
+        "carryback": 0
+      }
+    },
+    {
+      "name": "New Employment Credit",
+      "code": "CA_NEW_EMP_CREDIT",
+      "description": "Credit for hiring in designated geographic areas",
+      "variableAmount": true
+    }
+  ],
+  "filingRequirements": {
+    "frequency": "Annual",
+    "dueDate": "15th day of 4th month after tax year end",
+    "extension": {
+      "automatic": true,
+      "months": 6
+    },
+    "combinedReporting": {
+      "required": true,
+      "description": "California requires combined reporting for unitary groups",
+      "waterEdgeElection": true
+    }
+  },
+  "specialRules": [
+    {
+      "name": "Joyce Method",
+      "description": "California uses the Joyce method (exclude from denominator) for throwback calculations when analyzing other states",
+      "category": "Apportionment"
+    },
+    {
+      "name": "Finnigan Method",
+      "description": "California uses the Finnigan approach (aggregate sales) for combined reporting",
+      "category": "CombinedReporting"
+    }
+  ]
+}

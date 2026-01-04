@@ -1,0 +1,173 @@
+{
+  "$schema": "../state-rule-schema.json",
+  "state": "NY",
+  "effectiveDate": "2024-01-01",
+  "version": "2024.1.0",
+  "corporateIncomeTax": {
+    "rate": 0.0725,
+    "minimumTax": 25.00,
+    "description": "New York corporate franchise tax rate is 7.25% (Article 9-A)",
+    "alternativeMinimumTax": {
+      "enabled": true,
+      "bases": [
+        {
+          "name": "Capital Base",
+          "rate": 0.001875,
+          "description": "0.1875% of business capital allocated to New York"
+        },
+        {
+          "name": "Fixed Dollar Minimum",
+          "amount": 25.00,
+          "basedOn": "New York receipts"
+        }
+      ]
+    }
+  },
+  "apportionmentFormula": {
+    "type": "ThreeFactor",
+    "salesWeight": 0.60,
+    "propertyWeight": 0.20,
+    "payrollWeight": 0.20,
+    "description": "New York uses 60% sales, 20% property, 20% payroll (double-weighted sales)",
+    "effectiveDate": "2015-01-01",
+    "historicalFormulas": [
+      {
+        "effectiveDate": "2006-01-01",
+        "endDate": "2014-12-31",
+        "salesWeight": 0.50,
+        "propertyWeight": 0.25,
+        "payrollWeight": 0.25,
+        "description": "50/25/25 formula used prior to 2015"
+      }
+    ]
+  },
+  "nexusThresholds": {
+    "economicNexus": {
+      "enabled": true,
+      "revenueThreshold": 1000000.00,
+      "transactionThreshold": null,
+      "description": "Economic nexus if receipts from New York sources exceed $1 million",
+      "effectiveDate": "2015-01-01",
+      "legalBasis": "New York Tax Law Section 209.1"
+    },
+    "physicalPresence": {
+      "enabled": true,
+      "triggers": [
+        "Office or place of business",
+        "Real or tangible personal property",
+        "Employees or independent contractors",
+        "Solicitation of business"
+      ],
+      "description": "Physical presence creates nexus"
+    }
+  },
+  "salesSourcing": {
+    "method": "MarketBased",
+    "description": "Receipts from services sourced based on where benefit is received",
+    "effectiveDate": "2015-01-01",
+    "rules": {
+      "tangiblePersonalProperty": "Destination (shipped to New York)",
+      "services": "Market-based (customer location or benefit received)",
+      "intangibles": "Market-based (where intangible is used)",
+      "digitalProducts": "Customer location"
+    }
+  },
+  "throwbackRule": {
+    "enabled": false,
+    "description": "New York does not have a throwback rule"
+  },
+  "throwoutRule": {
+    "enabled": false,
+    "description": "New York does not have a throwout rule"
+  },
+  "taxBaseAdjustments": {
+    "addbacks": [
+      {
+        "name": "Interest on Federal and State Obligations",
+        "code": "NY_INTEREST_ADDBACK",
+        "description": "Add back interest income from non-New York state and federal obligations"
+      },
+      {
+        "name": "Taxes on or Measured by Income",
+        "code": "NY_TAX_ADDBACK",
+        "description": "Add back taxes on or measured by net income"
+      },
+      {
+        "name": "Royalty Payments",
+        "code": "NY_ROYALTY_ADDBACK",
+        "description": "Add back royalty payments to related members (with exceptions)",
+        "exceptions": [
+          "Subject to tax test met",
+          "Valid business purpose exception"
+        ]
+      }
+    ],
+    "deductions": [
+      {
+        "name": "Qualified New York Manufacturing Property",
+        "code": "NY_QEZE_DEDUCTION",
+        "description": "Deduction for qualified empire zone enterprise (QEZE) property"
+      }
+    ]
+  },
+  "credits": [
+    {
+      "name": "Investment Tax Credit",
+      "code": "NY_ITC",
+      "rate": 0.05,
+      "description": "5% credit for qualified property (4% for non-manufacturing)",
+      "carryforward": {
+        "years": 15,
+        "carryback": 0
+      }
+    },
+    {
+      "name": "Research and Development Credit",
+      "code": "NY_RD_CREDIT",
+      "rate": 0.06,
+      "description": "6% credit for qualified research expenses in New York",
+      "carryforward": {
+        "years": 15,
+        "carryback": 0
+      }
+    },
+    {
+      "name": "Excelsior Jobs Program Credit",
+      "code": "NY_EXCELSIOR_CREDIT",
+      "description": "Refundable credit for job creation and investment",
+      "refundable": true,
+      "variableAmount": true
+    }
+  ],
+  "filingRequirements": {
+    "frequency": "Annual",
+    "dueDate": "15th day of 3rd month after tax year end",
+    "extension": {
+      "automatic": true,
+      "months": 6
+    },
+    "combinedReporting": {
+      "required": false,
+      "optional": true,
+      "description": "Combined reporting is optional (unitary filing election available)",
+      "election": {
+        "binding": true,
+        "years": 3
+      }
+    }
+  },
+  "specialRules": [
+    {
+      "name": "Metropolitan Commuter Transportation Mobility Tax",
+      "description": "Additional 0.375% MTA surcharge for businesses in MTA region",
+      "category": "Surcharge",
+      "rate": 0.00375,
+      "applicableRegions": ["New York City", "Westchester", "Rockland", "Nassau", "Suffolk", "Orange", "Putnam", "Dutchess"]
+    },
+    {
+      "name": "Related Member Expense Add-backs",
+      "description": "Strict related party transaction rules requiring add-back of royalties and interest with limited exceptions",
+      "category": "TaxBase"
+    }
+  ]
+}

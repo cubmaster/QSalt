@@ -1,0 +1,72 @@
+<div class="chat-container">
+  <div class="chat-header">
+    <h1>SALT Tax Optimization AI</h1>
+    <p>Quantum-powered multi-state tax optimization</p>
+  </div>
+
+  <div class="messages-container">
+    <div *ngFor="let message of messages"
+         class="message"
+         [class.user-message]="message.role === 'user'"
+         [class.assistant-message]="message.role === 'assistant'">
+
+      <div class="message-header">
+        <span class="message-role">{{ message.role === 'user' ? 'You' : 'AI Assistant' }}</span>
+        <span class="message-time">{{ message.timestamp | date:'short' }}</span>
+      </div>
+
+      <div class="message-content">
+        <div [innerHTML]="formatMessageContent(message.content)"></div>
+
+        <!-- Show optimization result if available -->
+        <div *ngIf="message.metadata?.optimizationResult as result" class="optimization-summary">
+          <h3>Optimization Results</h3>
+          <div class="result-grid">
+            <div class="result-card">
+              <div class="result-label">Scenarios Evaluated</div>
+              <div class="result-value">{{ result.allScenarios.length }}</div>
+            </div>
+            <div class="result-card">
+              <div class="result-label">Execution Time</div>
+              <div class="result-value">{{ result.executionTimeMs }}ms</div>
+            </div>
+            <div class="result-card">
+              <div class="result-label">Iterations</div>
+              <div class="result-value">{{ result.iterationsCompleted }}</div>
+            </div>
+            <div class="result-card highlight">
+              <div class="result-label">Total Savings</div>
+              <div class="result-value">{{ result.totalSavings | currency }}</div>
+            </div>
+          </div>
+
+          <button class="view-details-btn" (click)="showScenarioDetails(result)">
+            View Detailed Scenarios
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div *ngIf="isProcessing" class="processing-indicator">
+      <div class="spinner"></div>
+      <span>Running quantum optimization...</span>
+    </div>
+  </div>
+
+  <div class="input-container">
+    <input
+      type="text"
+      [(ngModel)]="userInput"
+      (keyup.enter)="sendMessage()"
+      [disabled]="isProcessing"
+      placeholder="Ask me to optimize your taxes..."
+      class="message-input">
+
+    <button
+      (click)="sendMessage()"
+      [disabled]="!userInput.trim() || isProcessing"
+      class="send-button">
+      Send
+    </button>
+  </div>
+</div>

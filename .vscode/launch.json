@@ -1,0 +1,62 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Launch SALT Aspire (Full Stack)",
+      "type": "coreclr",
+      "request": "launch",
+      "preLaunchTask": "build",
+      "program": "${workspaceFolder}/src/SALT.AppHost/bin/Debug/net8.0/SALT.AppHost.dll",
+      "args": [],
+      "cwd": "${workspaceFolder}/src/SALT.AppHost",
+      "stopAtEntry": false,
+      "env": {
+        "ASPNETCORE_ENVIRONMENT": "Development",
+        "DOTNET_ENVIRONMENT": "Development"
+      },
+      "console": "integratedTerminal",
+      "postDebugTask": "Open Aspire Dashboard"
+    },
+    {
+      "name": "Launch SALT API Only",
+      "type": "coreclr",
+      "request": "launch",
+      "preLaunchTask": "build",
+      "program": "${workspaceFolder}/src/Api/SALT.Api/bin/Debug/net8.0/SALT.Api.dll",
+      "args": [],
+      "cwd": "${workspaceFolder}/src/Api/SALT.Api",
+      "stopAtEntry": false,
+      "serverReadyAction": {
+        "action": "openExternally",
+        "pattern": "\\bNow listening on:\\s+(https?://\\S+)",
+        "uriFormat": "%s/swagger"
+      },
+      "env": {
+        "ASPNETCORE_ENVIRONMENT": "Development",
+        "ASPNETCORE_URLS": "http://localhost:5000",
+        "ConnectionStrings__saltdb": "Server=localhost,1433;Database=SaltDb;User Id=sa;Password=YourStrong@Passw0rd;TrustServerCertificate=true"
+      },
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "Attach to SALT API",
+      "type": "coreclr",
+      "request": "attach",
+      "processName": "SALT.Api"
+    }
+  ],
+  "compounds": [
+    {
+      "name": "Launch Full Stack with Debugging",
+      "configurations": [
+        "Launch SALT Aspire (Full Stack)"
+      ],
+      "stopAll": true,
+      "presentation": {
+        "hidden": false,
+        "group": "SALT",
+        "order": 1
+      }
+    }
+  ]
+}

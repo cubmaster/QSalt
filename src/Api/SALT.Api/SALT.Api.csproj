@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="8.0.22" />
+    <PackageReference Include="Swashbuckle.AspNetCore" Version="6.6.2" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\SALT.ServiceDefaults\SALT.ServiceDefaults.csproj" />
+    <ProjectReference Include="..\..\Infrastructure\SALT.Persistence\SALT.Persistence.csproj" />
+    <ProjectReference Include="..\..\Tax\SALT.TaxEngine\SALT.TaxEngine.csproj" />
+    <ProjectReference Include="..\..\Optimization\SALT.Optimization.Orchestrator\SALT.Optimization.Orchestrator.csproj" />
+    <ProjectReference Include="..\..\Optimization\SALT.Optimization.Compiler\SALT.Optimization.Compiler.csproj" />
+    <ProjectReference Include="..\..\Optimization\SALT.Optimization.Quantum\SALT.Optimization.Quantum.csproj" />
+  </ItemGroup>
+
+</Project>
